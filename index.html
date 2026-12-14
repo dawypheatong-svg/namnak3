@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ตลาดนัดนักชั่งมหาสนุก</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:18px/1.6 Sarabun,sans-serif;background:#e8f7ff;color:#33245a}
+header{background:repeating-linear-gradient(90deg,#ff6f91 0 40px,#ffd23f 40px 80px);padding:10px}header b{background:#fff;border-radius:14px;padding:4px 12px;display:inline-block}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#7b4dd8}main{max-width:860px;margin:auto;padding:12px}
+button,select,input{font:inherit;min-height:48px;border-radius:14px;border:2px solid #7b4dd8;padding:4px 14px;margin:3px;background:#fff;color:#33245a}
+button{cursor:pointer;box-shadow:0 4px #0002;white-space:nowrap}button:active{transform:translateY(3px)}.go{background:#ffd23f;font-weight:700}.ok{background:#b8f2a6}.no{background:#ffc2cf}input{width:130px}
+.c{background:#fff;border-radius:22px;padding:14px;margin:12px 0;box-shadow:0 8px 0 #bfe3f5}.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.e{font-size:56px;filter:drop-shadow(0 8px 4px #0003);text-align:center;line-height:1.3}svg{width:100%;max-width:330px;display:block;margin:auto}svg.z{max-width:100%}
+.drag{touch-action:none}.drop{border:4px dashed #ff8c42;border-radius:20px;text-align:center;padding:10px}.lcd{background:#203a2b;color:#7dff9b;font-size:34px;border-radius:12px;text-align:center;padding:8px}
+.pc svg{height:180px}.sc{width:215px;white-space:normal;vertical-align:bottom}.sc svg{height:150px}
+</style></head><body>
+<svg style="position:absolute;width:0;height:0"><linearGradient id="mt" x2="1" y2="0"><stop offset="0.0" stop-color="#8d99a6"/><stop offset="0.25" stop-color="#fff"/><stop offset="0.5" stop-color="#aab5c0"/><stop offset="0.75" stop-color="#eef2f6"/><stop offset="1.0" stop-color="#7d8894"/></linearGradient><linearGradient id="rd" x2="1" y2="0"><stop offset="0.0" stop-color="#a8142c"/><stop offset="0.3333333333333333" stop-color="#ff5a6e"/><stop offset="0.6666666666666666" stop-color="#d81e3c"/><stop offset="1.0" stop-color="#8f0f24"/></linearGradient><linearGradient id="wh" x2="0" y2="1"><stop offset="0.0" stop-color="#fff"/><stop offset="1.0" stop-color="#c9d2dc"/></linearGradient><linearGradient id="br" x2="1" y2="0"><stop offset="0.0" stop-color="#8a6a1f"/><stop offset="0.3333333333333333" stop-color="#ffe9a3"/><stop offset="0.6666666666666666" stop-color="#c99a34"/><stop offset="1.0" stop-color="#80601a"/></linearGradient></svg>
+<header><b>🛒 ตลาดนัดนักชั่งมหาสนุก</b> <b id="st"></b></header><nav id="nv"></nav><main id="m"></main>
+<script>
+const $=i=>document.getElementById(i),n=v=>v.toLocaleString('en-US'),rnd=a=>a[Math.random()*a.length|0],mix=a=>[...a].sort(()=>Math.random()-.5);
+const U={กรัม:1,ขีด:100,กิโลกรัม:1000};
+const fmt=g=>[[g/1000|0,'กิโลกรัม'],[g%1000/100|0,'ขีด'],[+(g%100).toFixed(2),'กรัม']].filter(x=>x[0]).map(x=>n(x[0])+' '+x[1]).join(' ')||'0 กรัม';
+let stars=0,done={};try{[stars,done]=JSON.parse(localStorage.wm)}catch(e){}
+function star(k){if(!done[k]){done[k]=1;stars++;try{localStorage.wm=JSON.stringify([stars,done])}catch(e){}}top_()}
+function top_(){$('st').innerHTML=`⭐ ${stars} ดาว <progress max="30" value="${stars}"></progress>`}
+const card=(t,h)=>`<section class="c"><h2>${t}</h2>${h}</section>`;
+const sel=(id,a)=>`<select id="${id}">${a.map(x=>`<option>${x}</option>`).join('')}</select>`;
+let Q=[];
+function ask(q,a,ch,ex,pic=''){let i=Q.push({a:String(a),ex,k:q+a})-1;return `<div class="c">${pic}<p><b>${q}</b></p>${ch?mix(ch).map(c=>`<button onclick="chk(${i},this.textContent,this)">${c}</button>`).join(''):`<input id="f${i}" inputmode="numeric" aria-label="คำตอบ"><button class="go" onclick="chk(${i},$('f${i}').value,this)">ตรวจ</button>`}<p id="r${i}"></p></div>`}
+function chk(i,v,b){let q=Q[i],ok=v.replace(/,/g,'').trim()==q.a.replace(/,/g,'');b.className=ok?'ok':'no';$('r'+i).textContent=ok?'✅ เก่งมาก! '+q.ex:'❌ ลองคิดอีกครั้งนะ';if(ok)star(q.k)}
+function dial(g,max=5000){let s='';for(let v=0;v<=max;v+=100){let b=v%1000==0;s+=`<path d="M150 47v${b?17:v%500?7:12}" stroke="#222" stroke-width="${b?3.5:1.3}" transform="rotate(${v/max*300-150} 150 150)"/>`}for(let k=0;k<=max/1000;k++){let t=(k*1000/max*300-150)*Math.PI/180;s+=`<text x="${150+72*Math.sin(t)}" y="${157-72*Math.cos(t)}" text-anchor="middle" font-size="21" font-weight="700">${k}</text>`}
+return `<svg viewBox="0 0 300 400"><ellipse cx="150" cy="385" rx="140" ry="12" fill="#0002"/><rect x="132" y="35" width="36" height="55" fill="url(#mt)"/><ellipse cx="150" cy="36" rx="135" ry="24" fill="url(#mt)" stroke="#78838f"/><ellipse cx="150" cy="31" rx="118" ry="15" fill="#e9eef3"/><path d="M55 75h190q22 0 26 25l18 265q2 15-16 15H27q-18 0-16-15L29 100q4-25 26-25z" fill="url(#rd)"/><g transform="translate(0 80)"><circle cx="150" cy="150" r="125" fill="url(#mt)"/><circle cx="150" cy="150" r="112" fill="#fffdf6"/>${s}<text x="150" y="202" text-anchor="middle" font-weight="700">กก.</text><path d="M144 150L150 50L156 150L150 172z" fill="#d5122f" transform="rotate(${Math.min(g,max)/max*300-150} 150 150)"/><circle cx="150" cy="150" r="11" fill="url(#mt)" stroke="#555"/><path d="M55 115Q95 40 190 50Q105 70 55 115z" fill="#fff" opacity=".6"/></g></svg>`}
+const digi=g=>`<svg viewBox="0 0 320 180"><ellipse cx="160" cy="167" rx="145" ry="10" fill="#0002"/><rect x="142" y="40" width="36" height="35" fill="url(#mt)"/><ellipse cx="160" cy="36" rx="130" ry="25" fill="url(#mt)" stroke="#78838f"/><path d="M45 68h230l30 85q3 12-12 12H27q-15 0-12-12z" fill="url(#wh)" stroke="#9aa6b2"/><rect x="70" y="87" width="180" height="55" rx="9" fill="#203a2b" stroke="#777" stroke-width="4"/><text x="160" y="125" text-anchor="middle" font-size="28" fill="#7dff9b">${n(g)} กรัม</text><circle cx="45" cy="142" r="10" fill="#59c3ff"/><circle cx="275" cy="142" r="10" fill="#ff6f91"/></svg>`;
+function beam(l,r,L,R){let a=Math.max(-15,Math.min(15,(r-l)/60)),t=a*Math.PI/180,x=125*Math.cos(t),y=125*Math.sin(t);
+const pan=(px,py,s)=>`<path d="M${px-48} ${py+90}L${px} ${py}L${px+48} ${py+90}" fill="none" stroke="#8a6a1f" stroke-width="2.5"/><text x="${px}" y="${py+85}" text-anchor="middle" font-size="24">${s}</text><path d="M${px-55} ${py+90}h110q-10 30-55 30t-55-30z" fill="url(#br)" stroke="#8a6a1f"/>`;
+return `<svg viewBox="0 0 370 270"><ellipse cx="185" cy="256" rx="90" ry="10" fill="#0002"/><path d="M110 255q10-25 55-28h40q45 3 55 28z" fill="url(#br)"/><rect x="177" y="65" width="16" height="170" fill="url(#br)"/>${pan(185-x,75-y,L)}${pan(185+x,75+y,R)}<path d="M${185-x} ${75-y}L${185+x} ${75+y}" stroke="#b8892b" stroke-width="10" stroke-linecap="round"/><circle cx="185" cy="75" r="15" fill="url(#br)" stroke="#8a6a1f"/></svg><p style="text-align:center"><b>${l>r?'⬅️ ด้านซ้ายหนักกว่า':l<r?'ด้านขวาหนักกว่า ➡️':'⚖️ น้ำหนักเท่ากัน'}</b></p>`}
+const spring=()=>`<svg viewBox="0 0 200 300"><circle cx="100" cy="18" r="13" fill="none" stroke="#78838f" stroke-width="6"/><rect x="96" y="30" width="8" height="20" fill="url(#mt)"/><rect x="66" y="45" width="68" height="150" rx="18" fill="url(#mt)" stroke="#78838f"/><rect x="78" y="60" width="44" height="120" rx="6" fill="#fffdf6"/>${[0,1,2,3,4,5].map(k=>`<path d="M80 ${70+k*20}h16" stroke="#222" stroke-width="2"/><text x="108" y="${75+k*20}" text-anchor="middle" font-size="14">${k}</text>`).join('')}<path d="M78 70h24" stroke="#d5122f" stroke-width="4"/><path d="M100 195v25M100 220L55 263M100 220l45 43" fill="none" stroke="#78838f" stroke-width="3"/><path d="M45 260h110q-10 34-55 34t-55-34z" fill="url(#mt)" stroke="#78838f"/></svg>`;
+const plat=g=>`<svg viewBox="0 0 300 300"><ellipse cx="150" cy="284" rx="135" ry="11" fill="#0002"/><rect x="138" y="70" width="24" height="175" fill="url(#mt)"/><rect x="70" y="15" width="160" height="75" rx="14" fill="url(#rd)"/><rect x="85" y="30" width="130" height="45" rx="7" fill="#203a2b"/><text x="150" y="60" text-anchor="middle" font-size="22" fill="#7dff9b">${g/1000} กก.</text><path d="M45 225h210l25 35H20z" fill="url(#mt)" stroke="#78838f"/><rect x="20" y="260" width="260" height="20" rx="4" fill="url(#rd)"/></svg>`;
+/* ลาก หรือ แตะ */
+let onDrop;const drag=(v,h)=>`<button class="drag" onpointerdown="this.setPointerCapture(event.pointerId)" onpointerup="drop_(event,this,'${v}')" onkeydown="if(event.key=='Enter')onDrop('${v}')">${h}</button>`;
+function drop_(e,b,v){let t=document.elementFromPoint(e.clientX,e.clientY);if(t&&(b.contains(t)||t.closest('.drop')))onDrop(v)}
+const SC=['ดิจิทัลเล็ก (ไม่เกิน 500 กรัม)','แบบเข็ม (ไม่เกิน 5 กิโลกรัม)','เครื่องใหญ่ (ไม่เกิน 100 กิโลกรัม)'];
+const IT=[['🍊','ส้ม',150,0],['🍉','แตงโม',3000,1],['🎒','กระเป๋านักเรียน',4000,1],['🍚','ถุงข้าวสาร',15000,2],['🥬','ผักในตะกร้า',1200,1],['🧳','กระเป๋าเดินทาง',20000,2]];
+let si=0,score=0;
+function pick(box,game){let [e,name,g,c]=IT[si%IT.length];$(box).innerHTML=`<div class="drop"><div class="e">${e}</div>${name} หนักประมาณ ${fmt(g)}<br>ลากเครื่องชั่งมาวางที่นี่ (หรือแตะ)</div>${SC.map((s,i)=>drag(i,[digi(0),dial(0),plat(0)][i]+s).replace('class="drag"','class="drag sc"')).join('')}<div id="pr"></div>`;
+onDrop=v=>{if(v!=c){$('pr').innerHTML='💡 เลือกเครื่องที่รับน้ำหนักได้ และพิกัดเล็กที่สุด จะอ่านค่าได้ละเอียด';return}
+$('pr').innerHTML=`✅ ถูกต้อง! ${name} ไม่เกินพิกัดของเครื่องนี้`+[digi,dial,plat][c](g)+(game?ask('อ่านค่าได้กี่กรัม',g,0,`${n(g)} กรัม`):'')+`<button class="go" onclick="si++;pick('${box}',${game})">ชิ้นต่อไป</button>`;star('p'+name)}}
+let bw=0,cnt=[0,0];
+function beamRead(d){bw=Math.max(0,bw+d);$('bm').innerHTML=beam(500,bw,'🍍','🏋️')+`ตุ้มรวม ${fmt(bw)}`}
+const OB=[['🍎 แอปเปิล',200],['🍊 ส้ม',150],['🍬 ถุงน้ำตาล',1000],['🍚 ถุงข้าวสาร',2000]];let pan=[[0,0,0,0],[0,0,0,0]];
+function bal(s,i,d){if(s>=0)pan[s][i]=Math.max(0,pan[s][i]+d);let w=pan.map(p=>p.reduce((a,c,i)=>a+c*OB[i][1],0));
+$('bl').innerHTML=beam(w[0],w[1],n(w[0])+' ก.',n(w[1])+' ก.')+`<div class="g">${pan.map((p,s)=>`<div><b>ด้าน${s?'ขวา':'ซ้าย'}</b>${OB.map((o,i)=>`<div>${o[0]} (${o[1]} ก.) × ${p[i]} <button onclick="bal(${s},${i},1)">+</button><button onclick="bal(${s},${i},-1)">−</button></div>`).join('')}</div>`).join('')}</div>`}
+function conv(){let v=+$('cv').value,f=$('cf').value,t=$('ct').value;if(!$('cv').value||!(v>=0))return $('co').textContent='กรุณากรอกจำนวนตั้งแต่ 0';
+let g=+(v*U[f]).toFixed(2),r=+(g/U[t]).toFixed(4);
+$('co').innerHTML=`ขั้นที่ 1: ${n(v)} ${f} = ${n(v)} × ${n(U[f])} = ${n(g)} กรัม<br>ขั้นที่ 2: ${n(g)} ÷ ${n(U[t])} = <b>${n(r)} ${t}</b><br>เขียนแยกหน่วย: ${fmt(g)}<div class="e">${'🛍️'.repeat(Math.min(10,g/1000|0))}${'🟡'.repeat(g%1000/100|0)}</div>🛍️ = 1 กิโลกรัม (แสดงไม่เกิน 10) 🟡 = 1 ขีด`}
+function lab(){let a=+$('a').value,b=+$('b').value,o=$('op').value,u=$('au').value,v=$('bu').value,x=a*U[u],c=o=='×'||o=='÷',y=c?b:b*U[v],O=$('lo');
+if(!(a>0&&b>0)||(c&&!Number.isInteger(b)))return O.textContent='กรอกจำนวนมากกว่า 0 (จำนวนถุงต้องเป็นจำนวนนับ)';
+if(o=='−'&&y>x)return O.textContent='ตัวลบต้องไม่มากกว่าตัวตั้ง';
+let r=+(o=='+'?x+y:o=='−'?x-y:o=='×'?x*y:x/y).toFixed(2);
+O.innerHTML=`1) เปลี่ยนเป็นกรัม: ${a} ${u} = ${n(x)} กรัม${c?'':`, ${b} ${v} = ${n(y)} กรัม`}<br>2) ${n(x)} ${o} ${n(y)} = ${n(r)}${o=='÷'&&x%y?' (ประมาณ)':''}<br>3) ตอบ <b>${fmt(r)}</b>${o=='÷'?' ต่อถุง':''}<div class="e">${o=='÷'?'🛍️'.repeat(Math.min(b,12)):'🛍️'.repeat(Math.min(10,Math.ceil(r/1000)))}</div>`}
+let tray=0;function put(g){tray=g<0?0:tray+g;$('tr').innerHTML=digi(tray)+dial(tray)+`<p>${fmt(tray)}${tray>5000?' ⚠️ เกินพิกัดเครื่องแบบเข็ม':''}</p>`}
+const est=[['✏️','ดินสอ',5],['🧽','ยางลบ',20],['🍎','แอปเปิล',200],['🍊','ส้ม',150],['📘','หนังสือ',300],['🍼','ขวดน้ำ',600],['🎒','กระเป๋านักเรียน',3000],['🍉','แตงโม',4000],['🍚','ถุงข้าวสาร',5000]];
+function guess(i,v){let g=est[i][2],d=Math.abs(v-g)/g;$('e'+i).innerHTML=`<button class="go" onclick="$('e${i}').innerHTML='${digi(g).replace(/"/g,'&quot;')}คาด ${fmt(v)} ชั่งได้ ${fmt(g)}<br>${d?'ลองสังเกตขนาดและชนิดของสิ่งของอีกครั้ง':'เก่งมาก คาดคะเนได้ใกล้เคียงมาก!'}'${d?'':`;star('e${i}')`}">ลองชั่งจริง</button>`}
+let lv=0;const LV=['ง่าย','ปานกลาง','ท้าทาย'];
+function g2(l){lv=l;let k=2+Math.random()*7|0,h=1+Math.random()*9|0;$('g2').innerHTML=LV.map((x,i)=>`<button onclick="g2(${i})">${x}</button>`).join('')+(l==0?ask(`${k} ขีด = ? กรัม`,k*100,0,`${k} × 100`):l==1?ask(`${k} กิโลกรัม ${h} ขีด = ? กรัม`,k*1000+h*100,0,`${k*1000} + ${h*100}`):ask(`${k*1000+h*100} กรัม = ? ขีด`,k*10+h,0,'หารด้วย 100'))+`<button class="go" onclick="g2(lv)">ข้อใหม่</button>`}
+function g3(){let [p,t]=rnd([['ข้าวสาร','🍚'],['น้ำตาล','🍬'],['ส้ม','🍊']]),b=2+Math.random()*4|0,e=rnd([200,500,1000,2000]);$('g3').innerHTML=ask(`${t} มี${p} ${b} ถุง ถุงละ ${fmt(e)} หนักรวมกี่กรัม`,b*e,0,`${n(e)} × ${b}`)+ask(`แบ่ง${p} ${fmt(b*e)} เป็น ${b} ถุงเท่า ๆ กัน ถุงละกี่กรัม`,e,0,`${n(b*e)} ÷ ${b}`)+`<button class="go" onclick="g3()">ภารกิจใหม่</button>`}
+/* โจทย์ปัญหา: โจทย์|ต้องการหา|ประโยคสัญลักษณ์|วิธีทำและคำตอบ */
+const WP=`แม่ซื้อส้ม 2 กิโลกรัม และแอปเปิล 3 กิโลกรัม รวมกี่กิโลกรัม|น้ำหนักผลไม้ทั้งหมด|2 + 3 = □|2 + 3 = 5 ตอบ 5 กิโลกรัม
+แม่มีน้ำตาล 5 กิโลกรัม ใช้ไป 2 กิโลกรัม 5 ขีด เหลือเท่าไร|น้ำตาลที่เหลือ|50 − 25 = □ (หน่วยขีด)|50 − 25 = 25 ขีด ตอบ 2 กิโลกรัม 5 ขีด
+ข้าวสารถุงละ 2 กิโลกรัม 6 ถุง หนักกี่กิโลกรัม|น้ำหนักทั้งหมด|2 × 6 = □|ตอบ 12 กิโลกรัม
+แตงโม 12 กิโลกรัม แบ่งให้ลูก 4 คนเท่า ๆ กัน ได้คนละเท่าไร|น้ำหนักต่อคน|12 ÷ 4 = □|ตอบ คนละ 3 กิโลกรัม
+พ่อซื้อหมู 2 กิโลกรัม ใช้ไป 650 กรัม เหลือกี่กรัม|หมูที่เหลือ|2,000 − 650 = □|ตอบ 1,350 กรัม
+ป้าซื้อผัก 8 ขีด และเนื้อ 700 กรัม รวมกี่กรัม|น้ำหนักรวม|800 + 700 = □|ตอบ 1,500 กรัม`;
+/* แบบทดสอบ: คำถาม~ถูก|ผิด...~คำอธิบาย */
+const QZ=`ชั่งกระเป๋าเดินทางควรใช้เครื่องใด~เครื่องที่รับน้ำหนักมาก|ดิจิทัลเล็ก|คานเล็ก|เครื่องชั่งยา~ต้องไม่เกินพิกัด
+ชั่งยางลบ 1 ก้อนควรใช้เครื่องใด~ดิจิทัลเล็ก|ชั่งกระสอบ|ชั่งรถ|ชั่งกระเป๋าเดินทาง~ของเบาต้องอ่านละเอียด
+หน้าปัดนี้อ่านได้กี่กรัม~2300~2300
+หน้าปัดนี้อ่านได้กี่กรัม~800~800
+1 ขีดเท่ากับกี่กรัม~100|10|1,000|1~1 ขีด = 100 กรัม
+1 กิโลกรัมเท่ากับกี่ขีด~10~1,000 กรัม = 10 ขีด
+ข้อใดเท่ากับ 1 กิโลกรัม~1,000 กรัม|100 กรัม|100 ขีด|10 กรัม~1 กก. = 1,000 กรัม
+แอปเปิล 1 ลูกหนักประมาณเท่าไร~200 กรัม|2 กรัม|20 กิโลกรัม|5 กิโลกรัม~เป็นค่าโดยประมาณ
+500 กรัม __ 5 ขีด~=|>|<~5 ขีด = 500 กรัม
+2 กิโลกรัม __ 15 ขีด~>|<|=~20 ขีด > 15 ขีด
+8 ขีด __ 900 กรัม~<|>|=~800 < 900 กรัม
+8 ขีดเท่ากับกี่กรัม~800~8 × 100
+4,000 กรัมเท่ากับกี่กิโลกรัม~4~4,000 ÷ 1,000
+2 กิโลกรัม 3 ขีดเท่ากับกี่กรัม~2,300|230|2,030|5,000~2,000 + 300
+500 กรัม + 300 กรัม = กี่กรัม~800~บวกหน่วยเดียวกัน
+เนื้อถุงละ 250 กรัม 4 ถุง หนักกี่กรัม~1000~250 × 4
+ส้ม 800 กรัม แบ่ง 4 ส่วนเท่ากัน ส่วนละกี่กรัม~200~800 ÷ 4
+มีข้าว 5 กิโลกรัม ซื้อเพิ่ม 4 กิโลกรัม รวมกี่กิโลกรัม~9~5 + 4
+มีแป้ง 1,000 กรัม ใช้ 350 กรัม เหลือกี่กรัม~650~1,000 − 350
+น้ำตาล 10 กิโลกรัม แบ่ง 5 ถุงเท่ากัน ถุงละกี่กิโลกรัม~2|5|15|50~10 ÷ 5`;
+let res={};
+function quiz(){Q=[];res={};$('m').innerHTML=card('📝 แบบทดสอบ 20 ข้อ','ตอบได้ข้อละ 1 ครั้ง ช่องเติมคำให้ใส่เฉพาะตัวเลข')+QZ.split('\n').map((l,i)=>{let [q,a,ex]=l.split('~'),p='';if(i==2||i==3){p=dial(+ex);ex=fmt(+ex)}let c=a.split('|');return `<div id="z${i}">${ask(`${i+1}. ${q}`,c[0],c.length>1&&c,ex,p)}</div>`}).join('')+`<button class="go" onclick="send()">ส่งคำตอบ</button><div id="sum"></div>`;
+Q.forEach((q,i)=>{$('z'+i).querySelectorAll('button').forEach(b=>{b.onclick=()=>{let f=$('f'+i),v=f?f.value:b.textContent;if(!v.trim())return;res[i]=v.replace(/,/g,'').trim();$('r'+i).textContent='บันทึกแล้ว: '+v;$('z'+i).querySelectorAll('button,input').forEach(x=>x.disabled=true)}})})}
+function send(){let s=0;Q.forEach((q,i)=>{let ok=res[i]==q.a.replace(/,/g,'');s+=ok;$('r'+i).innerHTML=`${ok?'✅':'❌'} เฉลย: <b>${q.a}</b> (${q.ex})`});$('sum').innerHTML=card(`ได้ ${s}/20 คะแนน`,`ถูก ${s} ข้อ ผิดหรือไม่ได้ตอบ ${20-s} ข้อ<br>${s>15?'🏆 ยอดเยี่ยม นักชั่งตัวจริง!':'💪 ดีมาก ทบทวนแล้วลองใหม่นะ'}<br><button class="go" onclick="quiz();scrollTo(0,0)">ทำใหม่</button>`);if(s>15)star('quiz')}
+const P=[
+['หน้าแรก',()=>card('การวัดน้ำหนัก',`<p>มาสนุกกับการชั่งน้ำหนักกันเถอะ!</p><div class="e">🏪🍎🥕🥩🍪🛍️<br>👨‍🌾👩‍🍳🧒</div><div class="pc">${dial(1000)}</div>${[[1,'เริ่มเรียนรู้'],[8,'ห้องทดลองชั่ง'],[9,'ฝึกทักษะ'],[10,'แบบทดสอบ']].map(x=>`<button class="go" onclick="show(${x[0]})">${x[1]}</button>`).join('')}`)],
+['การชั่งและหน่วย',()=>card('รู้จักเครื่องชั่ง',`<div class="g">${[[spring(),'สปริง','แขวนหรือวางของ สปริงยืดหรือหดตามน้ำหนัก ใช้กับผัก ผลไม้'],[dial(1000),'แบบเข็ม','วางของกลางจาน อ่านตรงปลายเข็ม'],[digi(250),'ดิจิทัล','ตั้งให้เป็น 0 วางของ แล้วอ่านตัวเลข'],[beam(500,500,'🍎','🟤').split('<p ')[0],'คาน','วางของกับตุ้มน้ำหนักคนละด้านจนสมดุล']].map(x=>`<div><div class="pc">${x[0]}</div><b>เครื่องชั่ง${x[1]}</b><br>${x[2]}</div>`).join('')}</div><p>เลือกเครื่องชั่งให้เหมาะกับชนิดและขนาดของสิ่งของ</p>`)+card('หน่วยน้ำหนัก',`<p>กรัม (g) • ขีด • กิโลกรัม (กก., kg)</p><p><b>1 ขีด = 100 กรัม<br>1 กิโลกรัม = 10 ขีด = 1,000 กรัม</b></p><div class="e">${'🛍️'.repeat(10)}</div><p>ถุงละ 100 กรัม 10 ถุง = 1 กิโลกรัม</p><p>ตัวอย่าง: ยางลบ 20 กรัม, ผลไม้เล็ก 100–200 กรัม, เนื้อ 5 ขีด, น้ำตาล 1 กก., ข้าวสาร 5 กก. (ของจริงอาจหนักต่างกัน)</p>`)],
+['เครื่องชั่งและอ่านค่า',()=>card('เลือกเครื่องชั่งให้ถูกต้อง','<div id="pk"></div>')+card('อ่านเครื่องชั่งดิจิทัล',ask('อ่านค่าได้กี่กรัม',450,0,'450 กรัม',digi(450)))+card('อ่านเครื่องชั่งแบบเข็ม',ask('เข็มชี้กี่กรัม',1700,0,'1 กิโลกรัม 7 ขีด',dial(1700))+`<button onclick="this.parentNode.querySelector('svg').classList.toggle('z')">🔍 ซูมหน้าปัด</button>`)+card('เครื่องชั่งคาน','<div id="bm"></div>'+[500,100,-100,-500].map(d=>`<button onclick="beamRead(${d})">${d>0?'+':''}${d} กรัม</button>`).join('')),()=>{pick('pk',0);bw=0;beamRead(0)}],
+['คาดคะเน',()=>card('นักคาดคะเนตัวน้อย','การคาดคะเนคือการประมาณน้ำหนักก่อนชั่งจริง (ค่าเป็นข้อมูลจำลอง)')+`<div class="g">${est.map((x,i)=>`<div class="c"><div class="e">${x[0]}</div>${x[1]}<br>${mix([x[2],x[2]*5,x[2]*10]).map(v=>`<button onclick="guess(${i},${v})">${fmt(v)}</button>`).join('')}<div id="e${i}"></div></div>`).join('')}</div>`],
+['เปลี่ยนหน่วย',()=>card('วิธีคิด','ขีด → กรัม: คูณ 100<br>กิโลกรัม → กรัม: คูณ 1,000<br>กิโลกรัม → ขีด: คูณ 10<br>กลับทางให้หาร<br>เช่น 1 กก. 5 ขีด = 1,000 + 500 = 1,500 กรัม')+card('เครื่องแปลงหน่วย',`<input id="cv" type="number" min="0" value="25">${sel('cf',['ขีด','กรัม','กิโลกรัม'])} เป็น ${sel('ct',Object.keys(U))}<button class="go" onclick="conv()">แปลงหน่วย</button><div id="co"></div>`)],
+['เปรียบเทียบ',()=>card('ตาชั่งวิเศษ','<div id="bl"></div>')+card('เลือกเครื่องหมาย','ก่อนเปรียบเทียบ ต้องเปลี่ยนหน่วยให้เหมือนกัน'+[['500 กรัม','5 ขีด','='],['2 กิโลกรัม','15 ขีด','>'],['1,500 กรัม','1 กิโลกรัม','>'],['3 กิโลกรัม','3,000 กรัม','='],['8 ขีด','900 กรัม','<']].map(x=>ask(`${x[0]} __ ${x[1]}`,x[2],['>','<','='],x.slice(0,2).map(s=>{let [v,u]=s.split(' ');return `${s} = ${n(v.replace(',','')*U[u])} กรัม`}).join(', '))).join('')),()=>bal(-1)],
+['คำนวณ',()=>card('ตัวอย่าง','➕ 1 กก. 5 ขีด + 2 กก. 3 ขีด = 3 กก. 8 ขีด<br>➖ 3 กก. − 1 กก. 5 ขีด = 1 กก. 5 ขีด<br>✖️ ถุงละ 2 ขีด 4 ถุง = 8 ขีด<br>➗ 30 ขีด แบ่ง 3 ถุง = ถุงละ 10 ขีด')+card('ห้องทดลองคำนวณ',`<input id="a" type="number" value="2">${sel('au',Object.keys(U))}${sel('op',['+','−','×','÷'])}<input id="b" type="number" value="3">${sel('bu',Object.keys(U))}<p>เมื่อ × หรือ ÷ ช่องที่สองคือจำนวนถุง (ไม่ใช้หน่วย)</p><button class="go" onclick="lab()">คำนวณ</button><div id="lo"></div>`)],
+['โจทย์ปัญหา',()=>card('4 ขั้นตอน','1. อ่านโจทย์ 2. วิเคราะห์ 3. เขียนประโยคสัญลักษณ์ 4. แสดงวิธีทำและตอบ')+WP.split('\n').map(l=>{let [q,f,s,a]=l.split('|');return card('🧺',`<p>${q}</p><p>ลองคิดเองก่อน แล้วค่อยเปิดดู</p><details><summary>ดูวิธีคิด</summary>สิ่งที่กำหนด: ตัวเลขและหน่วยในโจทย์<br>ต้องการหา: ${f}<br>ประโยคสัญลักษณ์: ${s}<br>${a}</details>`)}).join('')],
+['ห้องทดลอง',()=>card('ชั่งได้ตามใจ',OB.concat([['🥕 แครอท',100]]).map(o=>`<button onclick="put(${o[1]})">${o[0]} ${o[1]} ก.</button>`).join('')+`<button class="no" onclick="put(-1)">ล้างจาน</button><div id="tr"></div>`),()=>put(-1)],
+['เกม',()=>card('🏪 เกม 1 พ่อค้าชั่งเก่ง','<div id="g1"></div>')+card('🔁 เกม 2 นักแปลงหน่วยมือโปร','<div id="g2"></div>')+card('🛍️ เกม 3 ภารกิจจัดถุง','<div id="g3"></div>'),()=>{pick('g1',1);g2(0);g3()}],
+['แบบทดสอบ',0,quiz]];
+function show(i){Q=[];let [t,h,f]=P[i];if(h)$('m').innerHTML=h();f&&f();[...$('nv').children].forEach((b,j)=>b.className=i==j?'go':'');scrollTo(0,0)}
+$('nv').innerHTML=P.map((p,i)=>`<button onclick="show(${i})">${p[0]}</button>`).join('');top_();show(0);
+</script></body></html>
